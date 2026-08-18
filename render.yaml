@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: rag-api
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: OPENAI_API_KEY
+        scope: run
+      - key: DATABASE_URL
+        scope: run
+      - key: LLM_PROVIDER
+        value: openai
+
+  - type: web
+    name: rag-frontend
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: streamlit run app/streamlit_app.py --server.port=$PORT
+    envVars:
+      - key: API_BASE_URL
+        value: https://rag-api.onrender.com
